@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Narsi Campus Café — Krea University</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">☕</span>
+      <span class="brand-name">Narsi Café</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+      <li><a href="#about" onclick="toggleMenu()">About</a></li>
+      <li><a href="#menu" onclick="toggleMenu()">Menu</a></li>
+      <li><a href="#gallery" onclick="toggleMenu()">Gallery</a></li>
+      <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-content">
+      <p class="hero-tag">Krea University's Favourite Spot</p>
+      <h1>Quick Bites.<br /><em>Campus Vibes.</em></h1>
+      <p class="hero-sub">Your go-to stop for snacks, coffee, and comfort food — right here on campus. Fast, fresh, and always affordable.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn-primary">View Menu</a>
+        <a href="#contact" class="btn-secondary">Find Us</a>
+      </div>
+      <div class="hero-badges">
+        <div class="badge">💸 Affordable</div>
+        <div class="badge">⚡ Quick Service</div>
+        <div class="badge">🍴 Fresh Daily</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-icon">☕</div>
+        <div class="hero-card-text">Cold Coffee</div>
+        <div class="hero-card-price">₹50</div>
+      </div>
+      <div class="hero-card featured">
+        <div class="hero-card-icon">🥐</div>
+        <div class="hero-card-text">Chicken Puff</div>
+        <div class="hero-card-price">₹30</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🍔</div>
+        <div class="hero-card-text">Veg Burger</div>
+        <div class="hero-card-price">₹50</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-image">
+        <div class="about-img-placeholder">
+          <span>☕</span>
+          <p>Est. Sri City, Krea</p>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-label">About Us</p>
+        <h2>More than just a<br /><em>snack stop</em></h2>
+        <p>Narsi Campus Café was started by Narimalu Anna, a native of Sri City, with one simple goal — serving quick, tasty, and affordable food to the students of Krea University. What began as a small outlet has grown into one of the most beloved spots on campus.</p>
+        <p>Whether you're rushing between classes, pulling a late-night study session, or just catching up with friends, Narsi Café has something for you. We focus on hygiene, quick service, and consistent quality — all at prices that won't hurt your pocket.</p>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">5+</span>
+            <span class="stat-label">Years on Campus</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">20+</span>
+            <span class="stat-label">Menu Items</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">★ 4.8</span>
+            <span class="stat-label">Student Rating</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="section-header">
+      <p class="section-label">What We Serve</p>
+      <h2>Our <em>Menu</em></h2>
+      <p class="section-sub">Fresh, fast, and made for campus life. Something for every craving.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="filterMenu('all')">All</button>
+      <button class="tab-btn" onclick="filterMenu('snacks')">Snacks</button>
+      <button class="tab-btn" onclick="filterMenu('fastfood')">Fast Food</button>
+      <button class="tab-btn" onclick="filterMenu('meals')">Instant Meals</button>
+      <button class="tab-btn" onclick="filterMenu('beverages')">Beverages</button>
+      <button class="tab-btn" onclick="filterMenu('packaged')">Packaged</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <!-- Snacks -->
+      <div class="menu-card" data-cat="snacks">
+        <div class="menu-icon">🥐</div>
+        <div class="menu-info">
+          <h4>Veg Puff</h4>
+          <p>Hot, flaky puffs baked fresh daily</p>
+        </div>
+        <div class="menu-price">₹20</div>
+      </div>
+      <div class="menu-card" data-cat="snacks">
+        <div class="menu-icon">🥚</div>
+        <div class="menu-info">
+          <h4>Egg Puff</h4>
+          <p>Classic egg filling in a golden crust</p>
+        </div>
+        <div class="menu-price">₹25</div>
+      </div>
+      <div class="menu-card popular" data-cat="snacks">
+        <div class="popular-tag">Popular</div>
+        <div class="menu-icon">🍗</div>
+        <div class="menu-info">
+          <h4>Chicken Puff</h4>
+          <p>Spiced chicken in a crispy, buttery shell</p>
+        </div>
+        <div class="menu-price">₹30</div>
+      </div>
+      <!-- Fast Food -->
+      <div class="menu-card" data-cat="fastfood">
+        <div class="menu-icon">🍔</div>
+        <div class="menu-info">
+          <h4>Veg Burger</h4>
+          <p>Crispy patty with fresh veggies and sauces</p>
+        </div>
+        <div class="menu-price">₹50</div>
+      </div>
+      <div class="menu-card popular" data-cat="fastfood">
+        <div class="popular-tag">Popular</div>
+        <div class="menu-icon">🍗</div>
+        <div class="menu-info">
+          <h4>Chicken Burger</h4>
+          <p>Juicy chicken fillet with our special sauce</p>
+        </div>
+        <div class="menu-price">₹70</div>
+      </div>
+      <div class="menu-card" data-cat="fastfood">
+        <div class="menu-icon">🥪</div>
+        <div class="menu-info">
+          <h4>Grilled Sandwich</h4>
+          <p>Toasted to perfection with a cheesy filling</p>
+        </div>
+        <div class="menu-price">₹60</div>
+      </div>
+      <!-- Meals -->
+      <div class="menu-card popular" data-cat="meals">
+        <div class="popular-tag">Popular</div>
+        <div class="menu-icon">🍜</div>
+        <div class="menu-info">
+          <h4>Cup Noodles</h4>
+          <p>Hot and ready in minutes — perfect for late nights</p>
+        </div>
+        <div class="menu-price">₹50</div>
+      </div>
+      <div class="menu-card" data-cat="meals">
+        <div class="menu-icon">🍲</div>
+        <div class="menu-info">
+          <h4>Ready Soups</h4>
+          <p>Warm, comforting soups for those cold evenings</p>
+        </div>
+        <div class="menu-price">₹40</div>
+      </div>
+      <!-- Beverages -->
+      <div class="menu-card" data-cat="beverages">
+        <div class="menu-icon">🍵</div>
+        <div class="menu-info">
+          <h4>Tea</h4>
+          <p>Freshly brewed chai to kickstart your day</p>
+        </div>
+        <div class="menu-price">₹10</div>
+      </div>
+      <div class="menu-card" data-cat="beverages">
+        <div class="menu-icon">☕</div>
+        <div class="menu-info">
+          <h4>Coffee</h4>
+          <p>Hot filter coffee, campus-style</p>
+        </div>
+        <div class="menu-price">₹20</div>
+      </div>
+      <div class="menu-card popular" data-cat="beverages">
+        <div class="popular-tag">Popular</div>
+        <div class="menu-icon">🧋</div>
+        <div class="menu-info">
+          <h4>Cold Coffee</h4>
+          <p>Chilled and creamy — the ultimate study break drink</p>
+        </div>
+        <div class="menu-price">₹50</div>
+      </div>
+      <div class="menu-card" data-cat="beverages">
+        <div class="menu-icon">🍹</div>
+        <div class="menu-info">
+          <h4>Iced Tea</h4>
+          <p>Refreshing lemon iced tea, served chilled</p>
+        </div>
+        <div class="menu-price">₹40</div>
+      </div>
+      <!-- Packaged -->
+      <div class="menu-card" data-cat="packaged">
+        <div class="menu-icon">🍟</div>
+        <div class="menu-info">
+          <h4>Chips</h4>
+          <p>Assorted flavours — your go-to study snack</p>
+        </div>
+        <div class="menu-price">₹20</div>
+      </div>
+      <div class="menu-card" data-cat="packaged">
+        <div class="menu-icon">🍪</div>
+        <div class="menu-info">
+          <h4>Biscuits</h4>
+          <p>A variety of biscuits and cream cookies</p>
+        </div>
+        <div class="menu-price">₹10–₹30</div>
+      </div>
+    </div>
+    <p class="menu-note">* Prices subject to change. Available while stocks last.</p>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-header">
+      <p class="section-label">What Students Say</p>
+      <h2>Campus <em>Favourites</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"Best place for quick snacks between classes. The chicken puff is absolutely unbeatable!"</p>
+        <div class="t-author">— Priya R., 2nd Year Student</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"Affordable and always fresh. Narimalu Anna is incredibly warm and welcoming. Narsi Café feels like home."</p>
+        <div class="t-author">— Dr. Suresh K., Faculty</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p>"The cold coffee got me through every exam season. I genuinely don't know what I'd do without this place!"</p>
+        <div class="t-author">— Arjun M., 3rd Year Student</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-header">
+      <p class="section-label">Gallery</p>
+      <h2>Moments from your<br /><em>favourite campus spot</em></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item g1">
+        <div class="gallery-placeholder">🥐<span>Fresh Puffs</span></div>
+      </div>
+      <div class="gallery-item g2">
+        <div class="gallery-placeholder">☕<span>Hot Beverages</span></div>
+      </div>
+      <div class="gallery-item g3">
+        <div class="gallery-placeholder">🍔<span>Burgers & Sandwiches</span></div>
+      </div>
+      <div class="gallery-item g4">
+        <div class="gallery-placeholder">🧋<span>Cold Drinks</span></div>
+      </div>
+      <div class="gallery-item g5">
+        <div class="gallery-placeholder">🍜<span>Quick Meals</span></div>
+      </div>
+      <div class="gallery-item g6">
+        <div class="gallery-placeholder">😊<span>Happy Students</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <p class="section-label">Find Us</p>
+        <h2>Come <em>Visit Us</em></h2>
+        <div class="info-items">
+          <div class="info-item">
+            <span class="info-icon">📍</span>
+            <div>
+              <strong>Location</strong>
+              <p>Near the Academic Block, Krea University, Sri City, Andhra Pradesh</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">🕐</span>
+            <div>
+              <strong>Opening Hours</strong>
+              <p>Monday – Saturday: 8:00 AM – 8:00 PM</p>
+              <p>Sunday: Closed</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon">📞</span>
+            <div>
+              <strong>Phone</strong>
+              <p>+91 98765 43210</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" required />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="4" placeholder="Write your message..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          ✅ Thanks for reaching out! We'll get back to you soon.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon">☕</span>
+        <span class="brand-name">Narsi Campus Café</span>
+      </div>
+      <p class="footer-tag">Fueling Campus Life — One Bite at a Time</p>
+      <p class="footer-copy">© 2025 Narsi Campus Café, Krea University, Sri City</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
